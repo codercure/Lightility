@@ -2,6 +2,8 @@
 
 Утилита для управления уровнем яркости монитора
 
+**🚀 Меню**
+ # <img src="showcase.png" alt="Lightility icon">
 **🛠️ Сборка**
 - `dotnet build .\Lightility\Lightility.csproj -c ReleaseRu`
 - `dotnet build .\Lightility\Lightility.csproj -c ReleaseEn`
