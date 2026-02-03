@@ -1,0 +1,17 @@
+# Build artifacts
+Lightility/bin/
+Lightility/obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+
+# OS files
+Thumbs.db
+Desktop.ini
+

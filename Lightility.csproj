@@ -1,0 +1,54 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+
+  <PropertyGroup>
+    <Configurations>Debug;Release;ReleaseRu;ReleaseEn</Configurations>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net481</TargetFramework>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+    <FileDescription>Программа для управления уровнем яркости монитора(-ов)</FileDescription>
+    <AssemblyDescription>Программа для управления уровнем яркости монитора(-ов)</AssemblyDescription>
+    <AssemblyTitle>Программа для управления уровнем яркости монитора(-ов)</AssemblyTitle>
+    <Product>Lightility</Product>
+    <Company>Lightility</Company>
+    <Copyright>© codercure</Copyright>
+    <AssemblyVersion>1.0.0</AssemblyVersion>
+    <FileVersion>1.0.0</FileVersion>
+    <Version>1.0.0</Version>
+    <InformationalVersion>1.0.0</InformationalVersion>
+    <NeutralLanguage>ru-RU</NeutralLanguage>
+    <AssemblyName>Lightility</AssemblyName>
+    <RootNamespace>Lightility</RootNamespace>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>false</ImplicitUsings>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)'=='ReleaseRu'">
+    <DefineConstants>$(DefineConstants);FORCE_RU</DefineConstants>
+    <NeutralLanguage>ru-RU</NeutralLanguage>
+    <AssemblyName>Lightility-ru</AssemblyName>
+    <OutputPath>bin\ReleaseRu\</OutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)'=='ReleaseEn'">
+    <DefineConstants>$(DefineConstants);FORCE_EN</DefineConstants>
+    <NeutralLanguage>en-US</NeutralLanguage>
+    <FileDescription>Program to control monitor brightness level(s)</FileDescription>
+    <AssemblyDescription>Program to control monitor brightness level(s)</AssemblyDescription>
+    <AssemblyTitle>Program to control monitor brightness level(s)</AssemblyTitle>
+    <AssemblyName>Lightility-en</AssemblyName>
+    <OutputPath>bin\ReleaseEn\</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Management" />
+  </ItemGroup>
+
+  <Target Name="RemoveAppConfig" AfterTargets="CopyFilesToOutputDirectory" Condition="'$(Configuration)' == 'Release' or '$(Configuration)' == 'ReleaseRu' or '$(Configuration)' == 'ReleaseEn'">
+    <Delete Files="$(TargetPath).config" />
+  </Target>
+
+</Project>
